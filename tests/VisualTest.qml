@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import qs.Commons
+import qs.Commons as Commons
 import QtTest
 import "services/UsbGuardParser.js" as Parser
 ShellRoot {
@@ -9,6 +9,9 @@ ShellRoot {
     TestCase { id: input; when: false }
     IpcHandler {
         target: "preview"
+        function theme(): string {
+            return JSON.stringify({background:String(Commons.Color.background),foreground:String(Commons.Color.foreground),accent:String(Commons.Color.accent),popup:String(Commons.Color.popups.background)});
+        }
         function tab(index: int): void { app.tab = index; }
         function details(): void { app.choose("details", sample()); }
         function confirm(): void { app.choose("alwaysBlock", sample()); }

@@ -1,5 +1,13 @@
 # Release notes
 
+## 1.1.2 — 2026-11-08
+
+- Fix system theme colors by qualifying Omarchy Commons imports. Unqualified
+  `Color` resolved to Qt’s `QQuickColor`, breaking palette bindings and theme loading.
+- Add a preview IPC palette snapshot for checking colors against the active theme.
+- Validate the preview against the active Omarchy palette with no color-binding
+  errors; all portable tests pass.
+
 ## 1.1.1 — unpublished candidate
 
 Initial public source candidate, retaining the existing local version 1.1.1.

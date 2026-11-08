@@ -1,29 +1,29 @@
 import QtQuick
 import QtQuick.Layouts
-import qs.Commons
+import qs.Commons as Commons
 
 ColumnLayout {
     property string title: "No USB devices detected"
     property string message: "Connect a device, then refresh."
-    spacing: Style.space(12)
+    spacing: Commons.Style.space(12)
     Label {
         Layout.alignment: Qt.AlignHCenter
         text: "󰕓"
-        font.pixelSize: Style.font.displayLarge
-        color: Color.muted
+        font.pixelSize: Commons.Style.font.displayLarge
+        color: Commons.Color.muted
     }
     Label {
         Layout.fillWidth: true
         horizontalAlignment: Text.AlignHCenter
         text: parent.title
-        font.pixelSize: Style.font.title
+        font.pixelSize: Commons.Style.font.title
         wrapMode: Text.WordWrap
     }
     Label {
         Layout.fillWidth: true
         horizontalAlignment: Text.AlignHCenter
         text: parent.message
-        color: Qt.alpha(Color.foreground, 0.65)
+        color: Qt.alpha(Commons.Color.foreground, 0.65)
         wrapMode: Text.WordWrap
     }
 }

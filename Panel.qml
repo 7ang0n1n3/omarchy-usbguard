@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC
 import Quickshell
-import qs.Commons
+import qs.Commons as Commons
 import qs.Ui as Ui
 import "components" as C
 import "services" as S
@@ -75,10 +75,10 @@ Item {
         objectName: "usbguardWindow"
         visible: root.opened
         title: "USBGuard"
-        implicitWidth: Style.space(660)
-        implicitHeight: Style.space(580)
+        implicitWidth: Commons.Style.space(660)
+        implicitHeight: Commons.Style.space(580)
         minimumSize: Qt.size(540, 440)
-        color: Color.popups.background
+        color: Commons.Color.popups.background
         onClosed: root.close()
         FocusScope {
             id: keys
@@ -124,30 +124,30 @@ Item {
             }
             ColumnLayout {
                 anchors.fill: parent
-                anchors.margins: Style.spacing.panelPadding
-                spacing: Style.space(14)
+                anchors.margins: Commons.Style.spacing.panelPadding
+                spacing: Commons.Style.space(14)
                 RowLayout {
                     Layout.fillWidth: true
-                    spacing: Style.space(12)
+                    spacing: Commons.Style.space(12)
                     C.Label {
                         text: "󰕓"
-                        font.pixelSize: Style.font.display
-                        color: Color.accent
+                        font.pixelSize: Commons.Style.font.display
+                        color: Commons.Color.accent
                     }
                     ColumnLayout {
                         Layout.fillWidth: true
-                        spacing: Style.space(3)
+                        spacing: Commons.Style.space(3)
                         C.Label {
                             Layout.fillWidth: true
                             text: "USBGuard"
-                            font.pixelSize: Style.font.heading
+                            font.pixelSize: Commons.Style.font.heading
                             font.bold: true
                         }
                         C.Label {
                             Layout.fillWidth: true
                             text: "Control USB device access"
-                            font.pixelSize: Style.font.bodySmall
-                            color: Qt.alpha(Color.foreground, 0.65)
+                            font.pixelSize: Commons.Style.font.bodySmall
+                            color: Qt.alpha(Commons.Color.foreground, 0.65)
                         }
                     }
                     Ui.Button {
@@ -192,8 +192,8 @@ Item {
                     }
                     C.Label {
                         text: service.daemon === "active" ? "● Active" : "○ " + service.daemon
-                        color: service.daemon === "active" ? Color.accent : Color.muted
-                        font.pixelSize: Style.font.caption
+                        color: service.daemon === "active" ? Commons.Color.accent : Commons.Color.muted
+                        font.pixelSize: Commons.Style.font.caption
                     }
                 }
                 Ui.TextField {
@@ -202,7 +202,7 @@ Item {
                     visible: root.tab < 2
                     Layout.fillWidth: true
                     placeholderText: "Search devices, IDs or serials  /"
-                    placeholderTextColor: Qt.alpha(Color.foreground, 0.55)
+                    placeholderTextColor: Qt.alpha(Commons.Color.foreground, 0.55)
                     onTextChanged: list.currentIndex = 0
                     onAccepted: {
                         keys.forceActiveFocus();
@@ -213,14 +213,14 @@ Item {
                 RowLayout {
                     visible: root.tab < 2
                     Layout.fillWidth: true
-                    spacing: Style.space(2)
+                    spacing: Commons.Style.space(2)
                     Repeater {
                         model: ["All", "Allowed", "Blocked", "Rejected", "Unknown"]
                         Ui.Button {
                             required property string modelData
                             text: modelData
-                            fontSize: Style.font.caption
-                            horizontalPadding: Style.space(8)
+                            fontSize: Commons.Style.font.caption
+                            horizontalPadding: Commons.Style.space(8)
                             selected: root.filter === modelData
                             focusable: true
                             onClicked: {
@@ -234,7 +234,7 @@ Item {
                     Layout.fillWidth: true
                     visible: service.error !== "" || !service.installed || service.daemon === "inactive" || service.daemon === "failed"
                     text: !service.installed ? "USBGuard is required. Open setup instructions to get started." : service.daemon === "inactive" || service.daemon === "failed" ? "USBGuard daemon is not running. Open setup instructions." : service.error
-                    color: Color.urgent
+                    color: Commons.Color.urgent
                     wrapMode: Text.WordWrap
                     elide: Text.ElideNone
                 }
@@ -255,7 +255,7 @@ Item {
                         clip: true
                         model: keys.rows
                         currentIndex: 0
-                        spacing: Style.space(4)
+                        spacing: Commons.Style.space(4)
                         boundsBehavior: Flickable.StopAtBounds
                         QQC.ScrollBar.vertical: QQC.ScrollBar {
                             policy: QQC.ScrollBar.AsNeeded
@@ -263,7 +263,7 @@ Item {
                         delegate: C.DeviceRow {
                             required property var modelData
                             required property int index
-                            width: list.width - Style.space(10)
+                            width: list.width - Commons.Style.space(10)
                             device: modelData
                             hasCursor: list.currentIndex === index
                             onHovered: list.currentIndex = index
@@ -276,7 +276,7 @@ Item {
                     }
                     C.EmptyState {
                         anchors.centerIn: parent
-                        width: parent.width - Style.space(50)
+                        width: parent.width - Commons.Style.space(50)
                         visible: root.tab < 2 && !keys.rows.length
                         title: service.busy ? "Refreshing…" : !(root.tab === 0 ? service.deviceAccess : service.ruleAccess) ? "USBGuard access unavailable" : search.text || root.filter !== "All" ? "No matching results" : root.tab === 0 ? "No USB devices detected" : "No USBGuard rules found"
                         message: !(root.tab === 0 ? service.deviceAccess : service.ruleAccess) ? "Open setup and diagnostics for connection details." : root.tab === 0 ? "Connect a device or adjust your search." : "Saved policy rules appear here, including disconnected devices."
@@ -286,7 +286,7 @@ Item {
                         visible: root.tab === 2
                         clip: true
                         model: service.activity
-                        spacing: Style.space(14)
+                        spacing: Commons.Style.space(14)
                         delegate: C.Label {
                             required property var modelData
                             width: ListView.view.width
@@ -306,14 +306,14 @@ Item {
                     Layout.fillWidth: true
                     visible: service.notice !== ""
                     text: service.notice
-                    color: Color.accent
-                    font.pixelSize: Style.font.caption
+                    color: Commons.Color.accent
+                    font.pixelSize: Commons.Style.font.caption
                 }
                 C.Label {
                     Layout.fillWidth: true
                     text: service.devices.length + " devices · " + service.rules.length + " rules" + (service.insertedPolicy === "block" ? "   ·   New connections start blocked" : "")
-                    color: Qt.alpha(Color.foreground, 0.6)
-                    font.pixelSize: Style.font.caption
+                    color: Qt.alpha(Commons.Color.foreground, 0.6)
+                    font.pixelSize: Commons.Style.font.caption
                 }
             }
             C.ActionMenu {
@@ -352,10 +352,10 @@ Item {
                     ColumnLayout {
                         id: setupContent
                         width: parent.width
-                        spacing: Style.space(14)
+                        spacing: Commons.Style.space(14)
                         C.Label {
                             text: "Setup & diagnostics"
-                            font.pixelSize: Style.font.heading
+                            font.pixelSize: Commons.Style.font.heading
                             font.bold: true
                         }
                         C.Label {
@@ -381,7 +381,7 @@ Item {
                             text: service.diagnostics || "No diagnostic errors recorded."
                             wrapMode: Text.WrapAnywhere
                             elide: Text.ElideNone
-                            font.pixelSize: Style.font.caption
+                            font.pixelSize: Commons.Style.font.caption
                         }
                         Ui.Button {
                             text: "Close"

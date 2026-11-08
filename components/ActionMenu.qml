@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import qs.Commons
+import qs.Commons as Commons
 import qs.Ui as Ui
 
 Sheet {
@@ -48,12 +48,12 @@ Sheet {
         return a.show !== false;
     })
     contentItem: ColumnLayout {
-        spacing: Style.space(5)
+        spacing: Commons.Style.space(5)
         Label {
             Layout.fillWidth: true
             text: root.device ? root.device.title : ""
             font.bold: true
-            bottomPadding: Style.space(12)
+            bottomPadding: Commons.Style.space(12)
         }
         Repeater {
             model: root.actions

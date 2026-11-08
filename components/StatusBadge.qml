@@ -1,19 +1,19 @@
 import QtQuick
-import qs.Commons
+import qs.Commons as Commons
 
 Rectangle {
     id: root
     property string status: "Unknown"
-    readonly property color tint: status === "Allowed" ? Color.accent : status === "Rejected" ? Color.urgent : Color.foreground
-    implicitWidth: label.implicitWidth + Style.space(16)
-    implicitHeight: label.implicitHeight + Style.space(8)
-    radius: Style.cornerRadius
+    readonly property color tint: status === "Allowed" ? Commons.Color.accent : status === "Rejected" ? Commons.Color.urgent : Commons.Color.foreground
+    implicitWidth: label.implicitWidth + Commons.Style.space(16)
+    implicitHeight: label.implicitHeight + Commons.Style.space(8)
+    radius: Commons.Style.cornerRadius
     color: Qt.alpha(tint, 0.10)
     Label {
         id: label
         anchors.centerIn: parent
         text: root.status.toUpperCase()
-        font.pixelSize: Style.font.caption
+        font.pixelSize: Commons.Style.font.caption
         color: root.tint
     }
 }

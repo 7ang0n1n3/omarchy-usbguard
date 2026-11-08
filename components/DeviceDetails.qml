@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC
-import qs.Commons
+import qs.Commons as Commons
 import qs.Ui as Ui
 
 Sheet {
@@ -19,11 +19,11 @@ Sheet {
         ColumnLayout {
             id: content
             width: parent.width
-            spacing: Style.space(14)
+            spacing: Commons.Style.space(14)
             Label {
                 Layout.fillWidth: true
                 text: root.device ? root.device.title : ""
-                font.pixelSize: Style.font.heading
+                font.pixelSize: Commons.Style.font.heading
                 font.bold: true
                 wrapMode: Text.Wrap
             }
@@ -35,11 +35,11 @@ Sheet {
                 ColumnLayout {
                     required property var modelData
                     Layout.fillWidth: true
-                    spacing: Style.space(3)
+                    spacing: Commons.Style.space(3)
                     Label {
                         text: parent.modelData[0]
-                        color: Qt.alpha(Color.foreground, 0.6)
-                        font.pixelSize: Style.font.caption
+                        color: Qt.alpha(Commons.Color.foreground, 0.6)
+                        font.pixelSize: Commons.Style.font.caption
                     }
                     Label {
                         Layout.fillWidth: true
@@ -53,7 +53,7 @@ Sheet {
                 visible: root.related.length > 0
                 Layout.fillWidth: true
                 text: "Rules with the same device hash"
-                color: Color.accent
+                color: Commons.Color.accent
             }
             Repeater {
                 model: root.related
@@ -70,8 +70,8 @@ Sheet {
                 Layout.fillWidth: true
                 text: "Hash association only; other rule conditions can differ."
                 wrapMode: Text.WordWrap
-                font.pixelSize: Style.font.caption
-                color: Qt.alpha(Color.foreground, 0.6)
+                font.pixelSize: Commons.Style.font.caption
+                color: Qt.alpha(Commons.Color.foreground, 0.6)
             }
             Ui.Button {
                 text: "Full USBGuard record"
@@ -85,7 +85,7 @@ Sheet {
                 text: root.device ? root.device.raw : ""
                 wrapMode: Text.WrapAnywhere
                 elide: Text.ElideNone
-                font.pixelSize: Style.font.caption
+                font.pixelSize: Commons.Style.font.caption
             }
             Ui.Button {
                 text: "Close"

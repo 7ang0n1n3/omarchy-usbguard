@@ -1,5 +1,7 @@
 # USBGuard for Omarchy
 
+Current version: **1.1.2**. See [release notes](CHANGELOG.md).
+
 Licensed under the [MIT License](LICENSE).
 
 A Quickshell utility for inspecting USB devices and managing USBGuard policy. It uses the installed Omarchy shell's **actual** `qs.Commons` and `qs.Ui` modules: colors, font, spacing, control states, borders, corner radius and Nerd Font glyphs. Window shadows and compositor opacity remain under Hyprland's control.
@@ -234,6 +236,18 @@ Omarchy Wayland session, reproduce it with `./demo/run`; the harness uses an
 empty temporary workspace and restores the previous workspace on exit.
 
 Service tests exercise real Quickshell Process integration against a fake CLI in a private `/tmp` directory. They do not touch the real daemon. Preview also uses fake devices and a private HOME for theme testing. Test logs and command traces are printed at completion. See [VALIDATION.md](VALIDATION.md) for performed checks and limits.
+
+Version 1.1.2 fixes a QML name collision that prevented system theme colors
+from loading. Omarchy types now use explicit `Commons.Color` references so Qt’s
+`Color` type cannot shadow the theme singleton. Update the plugin and restart
+the shell, or rerun the standalone installer and reopen the app, to load the fix.
+
+The visual preview exposes its live palette for comparison with the active theme
+(use the preview directory printed by `tests/preview.sh`):
+
+```bash
+quickshell ipc -p /tmp/usbguard-preview.XXXXXX/app call preview theme
+```
 
 For runtime logs:
 

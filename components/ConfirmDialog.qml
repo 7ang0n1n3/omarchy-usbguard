@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC
-import qs.Commons
+import qs.Commons as Commons
 import qs.Ui as Ui
 
 Sheet {
@@ -12,7 +12,7 @@ Sheet {
     closePolicy: QQC.Popup.CloseOnEscape
     onOpened: cancel.forceActiveFocus()
     contentItem: ColumnLayout {
-        spacing: Style.space(18)
+        spacing: Commons.Style.space(18)
         Label {
             text: root.title
             font.bold: true
@@ -22,7 +22,7 @@ Sheet {
         QQC.ScrollView {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            implicitHeight: Math.min(messageText.implicitHeight, Style.space(260))
+            implicitHeight: Math.min(messageText.implicitHeight, Commons.Style.space(260))
             contentWidth: availableWidth
             clip: true
             Label {
@@ -44,7 +44,7 @@ Sheet {
             }
             Ui.Button {
                 text: "Confirm"
-                foreground: Color.urgent
+                foreground: Commons.Color.urgent
                 focusable: true
                 onClicked: {
                     root.close();
