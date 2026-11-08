@@ -1,5 +1,15 @@
 # Release notes
 
+## 1.1.3 — 2026-11-08
+
+- Document ownership-marker errors when the standalone source checkout moves,
+  including backup and recovery steps for existing installer-managed copies.
+- Clarify that Git-managed plugins use Omarchy's plugin commands and must not
+  be adopted by adding an ownership marker.
+- Bump release metadata; installer behavior is unchanged. Recovery was verified
+  locally by backing up the previous plugin, updating its source marker, and
+  reinstalling successfully from the current checkout.
+
 ## 1.1.2 — 2026-11-08
 
 - Fix system theme colors by qualifying Omarchy Commons imports. Unqualified

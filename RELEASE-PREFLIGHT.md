@@ -1,7 +1,7 @@
 # Release preparation — 2026-09-12
 
 Status: MIT-licensed source candidate published to `main`; tag and release
-assets remain pending. The manifest version is 1.1.2.
+assets remain pending. The manifest version is 1.1.3.
 
 ## Candidate identity
 
@@ -58,7 +58,7 @@ assets remain pending. The manifest version is 1.1.2.
 2. Re-run the preflight, finalize release notes, and prepare source/release
    manifests, an SPDX 2.3 SBOM, artifacts, and complete SHA-256 checksums bound
    to the final commit.
-3. Create and push an immutable annotated `v1.1.2` tag only after explicit owner
+3. Create and push an immutable annotated `v1.1.3` tag only after explicit owner
    authorization. Verify the remote tag object and downloaded draft assets with
    tagged preflight before publishing a GitHub release.
 

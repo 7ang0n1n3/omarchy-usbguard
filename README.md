@@ -1,6 +1,6 @@
 # USBGuard for Omarchy
 
-Current version: **1.1.2**. See [release notes](CHANGELOG.md).
+Current version: **1.1.3**. See [release notes](CHANGELOG.md).
 
 Licensed under the [MIT License](LICENSE).
 
@@ -72,6 +72,35 @@ installed Omarchy theme modules and reloads active theme files every 2.5 seconds
 No daemon configuration, USB rules, permissions or Hyprland config is edited by
 the user installer. Git installs restart the shell after add/update because the
 host can retain imported QML types; the custom installer uses fresh content URLs.
+
+### Installation error after moving a checkout
+
+The standalone installer records the absolute source checkout path in
+`.usbguard-source` inside both installed copies. Moving or cloning the source
+to another directory does not update those markers. A subsequent `./install.sh`
+can fail with `Existing plugin has no matching ownership marker` or
+`Destination belongs to another installation`.
+
+Inspect the existing plugin marker before changing anything:
+
+```bash
+cat "${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/plugins/tangonine.usbguard/.usbguard-source"
+```
+
+If it points to your previous USBGuard checkout, close the standalone app and
+back up the existing plugin and standalone directory (if present) outside
+Omarchy's plugin directory. Their paths are listed above; installations using
+`XDG_CONFIG_HOME` use that directory instead of `~/.config`.
+After confirming these are your installer-managed USBGuard copies, update
+each `.usbguard-source` file to the new checkout's absolute path, then rerun
+`./install.sh` from that checkout. Keep the backups until the updated plugin
+and launcher work. Future updates and `uninstall.sh` should use this checkout.
+
+A missing marker or a Git-managed plugin requires separate investigation;
+do not add an ownership marker to bypass that collision. Manage Git installs
+with `omarchy plugin update` and `omarchy plugin remove` as described above.
+This recovery does not require changing USBGuard policy or reinstalling the
+privileged helper.
 
 ## Permissions and policy
 
